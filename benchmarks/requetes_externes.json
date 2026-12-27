@@ -1,0 +1,106 @@
+[
+  {
+    "file": "accordeon-munich.jpg",
+    "category": "accordion",
+    "box": [
+      0.26,
+      0.28,
+      0.45,
+      0.56
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Street_performer_in_Munich_2.jpg",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Street_performer_in_Munich_2.jpg/960px-Street_performer_in_Munich_2.jpg",
+    "sha256": "dd3afbb696f38cc4e8489830d009bcb8d358966e7672a348f60fb6b2a8a3956b"
+  },
+  {
+    "file": "avion-gatwick.jpg",
+    "category": "airplanes",
+    "box": [
+      0.025,
+      0.365,
+      0.935,
+      0.72
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:EasyJet_A320-200_at_LGW.jpg",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/b/b4/EasyJet_A320-200_at_LGW.jpg",
+    "sha256": "fea73705868705526237ce854e1837a133f5d54a20a90d96f274cbb6896bd6a9"
+  },
+  {
+    "file": "avion-tarmac.jpg",
+    "category": "airplanes",
+    "box": [
+      0,
+      0.13,
+      1,
+      0.82
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:EasyJet_aircraft_parked_on_tarmac_01.jpg",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/EasyJet_aircraft_parked_on_tarmac_01.jpg/960px-EasyJet_aircraft_parked_on_tarmac_01.jpg",
+    "sha256": "f2775be131594542c70344c94c3e5e32f499229e39d671598f883c713b6b5ef4"
+  },
+  {
+    "file": "leopard.jpg",
+    "category": "Leopards",
+    "box": [
+      0.12,
+      0,
+      0.71,
+      0.77
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Leopard_(Panthera_pardus)_climbing_down_the_tree_..._(52959416706).jpg",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/8/81/Leopard_%28Panthera_pardus%29_climbing_down_the_tree_..._%2852959416706%29.jpg",
+    "sha256": "ccb304c45afdea65ce19787cb5b9a214d378cf0cdd71f8263c3b323575851217"
+  },
+  {
+    "file": "moto-harley.jpg",
+    "category": "Motorbikes",
+    "box": [
+      0.01,
+      0.23,
+      0.995,
+      0.95
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_motorcycle%2C_Dover_Street.jpg",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Harley-Davidson_motorcycle%2C_Dover_Street.jpg",
+    "sha256": "c2e591439b19903c143294c68c60d59206bd3a79cae61a12c7dc41ae42bf8e9f"
+  },
+  {
+    "file": "moto-royal.jpg",
+    "category": "Motorbikes",
+    "box": [
+      0.07,
+      0.47,
+      0.4,
+      0.93
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Royal_Enfield_Roadside_(48979439248).jpg",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Royal_Enfield_Roadside_%2848979439248%29.jpg",
+    "sha256": "0e3a77d286ebfa8e375abb9261b4895ea4cb7b49e9d4710eead2e602cd6a6962"
+  },
+  {
+    "file": "ordinateur.jpg",
+    "category": "laptop",
+    "box": [
+      0.27,
+      0.16,
+      1,
+      0.84
+    ],
+    "source": "https://www.pexels.com/photo/a-laptop-and-coffee-cup-on-a-table-28347063/",
+    "download": "https://images.pexels.com/photos/28347063/pexels-photo-28347063.jpeg?auto=compress&cs=tinysrgb&w=1280",
+    "sha256": "69e50304e9ee50cf12af00529585c64cc202aa4fe3b0b3d2c733ea161b479f5a"
+  },
+  {
+    "file": "tournesol.jpg",
+    "category": "sunflower",
+    "box": [
+      0.085,
+      0.045,
+      0.94,
+      0.58
+    ],
+    "source": "https://www.pexels.com/photo/sunflower-in-field-18778541/",
+    "download": "https://images.pexels.com/photos/18778541/pexels-photo-18778541.jpeg?auto=compress&cs=tinysrgb&w=1280",
+    "sha256": "6f42e539889de50ecc02f8c3ed9085c36e21cac4414f2a9ae9591d2333e1c979"
+  }
+]

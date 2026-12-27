@@ -4,34 +4,45 @@ Projet académique de recherche d’images par contenu, utilisant le jeu de donn
 
 ## État du projet
 
-L’application Streamlit utilise les signatures d’image MobileCLIP pour retrouver les trois images les plus similaires à la photo importée. Les notebooks détaillent et évaluent le pipeline HSV + LBP du cahier des charges.
-
-L’indexation des signatures constitue la phase d’apprentissage du pipeline classique. MobileCLIP est préentraîné et calcule les signatures utilisées par l’application.
+Streamlit retrouve les trois images les plus proches dans Caltech-101 avec un CNN entraîné sur cette base à partir de poids aléatoires. Le classement combine à parts égales la similarité cosinus et le score de catégorie. Les descripteurs HSV, LBP et HOG constituent la méthode classique de référence.
 
 ## Lancer l’application Streamlit
 
-Depuis la racine du projet, dans ton environnement Python :
+Extrais d’abord Caltech-101 dans `data/101_ObjectCategories/`. Depuis la racine du projet, active ton environnement Python et installe PyTorch pour la RTX 5070 Ti, puis les dépendances de l’application.
 
 ```powershell
+python -m pip install torch --index-url https://download.pytorch.org/whl/cu130
 python -m pip install -r requirements.txt
-python build_index.py --semantic
+```
+
+Pour préparer les données la première fois, construis l’index classique, entraîne le CNN et indexe la galerie avec ses poids.
+
+```powershell
+python build_index.py
+python train_cnn.py
+python build_index.py --cnn
+```
+
+L’entraînement et l’indexation CNN utilisent CUDA avec BF16. L’index CNN contient 8 677 signatures et une empreinte des poids qui ont servi à les calculer. Avec le dossier d’images, le fichier `data/cnn_caltech101.pt` et le fichier `data/index_cnn_caltech101.npz` déjà présents, lance directement l’application.
+
+```powershell
 python -m streamlit run app.py
 ```
 
-Extrais d’abord Caltech-101 dans `data/101_ObjectCategories/`. La commande `--semantic` télécharge le [modèle MobileCLIP-S0 au format ONNX](https://huggingface.co/Xenova/mobileclip_s0) et indexe la galerie une fois sur CPU. Les recherches suivantes s’exécutent en local. L’application et les scripts fonctionnent sans Jupyter.
-
-Importe n’importe quelle photo JPEG, PNG ou WebP (10 Mo maximum). Pour une image transparente, l’application retire les marges et remplace la transparence restante par du gris neutre. La recherche renvoie les trois plus proches parmi les images de Caltech-101, y compris pour un sujet absent de la galerie.
+Importe une photo JPEG, PNG ou WebP de 10 Mo maximum, ou utilise l’exemple intégré. Les trois résultats s’affichent après l’import. Active **Sélectionner une zone**, trace un rectangle et clique sur **Rechercher dans cette zone**. **Revenir à la photo entière** rétablit la requête initiale. La recherche utilise le GPU CUDA compatible BF16 lorsqu’il est disponible. Une requête individuelle peut aussi être traitée localement sur CPU avec l’index préparé.
 
 ## Résultats de la recherche
 
-Sur 505 photos de test réparties sur les 101 catégories de Caltech-101, **89,0 %** des trois premiers résultats avaient la même catégorie que la photo de requête avec MobileCLIP, contre **34,1 %** avec HSV + LBP + HOG. Les photos de test étaient exclues de la galerie utilisée pour cette comparaison.
+Sur les mêmes 505 requêtes de test, la P@3 atteint 31,42 % avec HSV + LBP + HOG, 53,99 % avec le SVM, 62,57 % avec le CNN au cosinus seul et **70,83 % avec le reclassement par catégorie**. Ces chiffres sont calculés avec la galerie d’évaluation et des requêtes distinctes. [Protocole et résultats](PLAN_RECHERCHE.md).
+
+Sur 16 photos externes, le CNN avec reclassement obtient **27,08 %** pour les photos entières et **56,25 %** après recadrage. [Expérience sur les photos externes](PLAN_RECHERCHE.md#reclassement-par-catégorie-du-cnn).
 
 ## Jeu de données
 
 Télécharger [Caltech-101 depuis CaltechDATA](https://data.caltech.edu/records/mzrjq-6wc02), puis extraire `101_ObjectCategories.tar.gz` depuis l’archive téléchargée et placer le dossier `101_ObjectCategories` ainsi :
 
 ```text
-Project_image_similarity_search/
+Image_similarity_research/
 ├── app.py
 ├── build_index.py
 ├── image_search.py

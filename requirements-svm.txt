@@ -1,0 +1,5 @@
+numpy
+Pillow
+scikit-image
+scikit-learn>=1.6,<2
+threadpoolctl>=3,<4

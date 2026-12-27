@@ -5,29 +5,22 @@ from zipfile import BadZipFile
 import streamlit as st
 from PIL import Image, ImageOps
 
+from cnn_search import CHECKPOINT_FILENAME, INDEX_FILENAME, load_cnn_search, search_cnn
 from crop_selector import crop_bounds, select_crop
-from image_embeddings import (
-    MODEL_FILENAME,
-    SEMANTIC_INDEX_FILENAME,
-    load_encoder,
-    load_semantic_index,
-    search_semantic,
-)
 from image_search import prepare_query
 
 DATA_DIR = Path(__file__).resolve().parent / "data"
 GALLERY = DATA_DIR / "101_ObjectCategories"
-SEMANTIC_INDEX = DATA_DIR / SEMANTIC_INDEX_FILENAME
-MODEL = DATA_DIR / MODEL_FILENAME
+CNN_INDEX = DATA_DIR / INDEX_FILENAME
+MODEL = DATA_DIR / CHECKPOINT_FILENAME
 EXAMPLE = GALLERY / "airplanes" / "image_0001.jpg"
-INDEX_COMMAND = r".\.venv\Scripts\python.exe build_index.py --semantic"
+INDEX_COMMAND = "python build_index.py --cnn"
 UPLOAD_FORMATS = ["JPEG", "PNG", "WEBP"]
 
 
 @st.cache_resource
-def cached_semantic_search(index_path, index_modified_ns, model_path, model_modified_ns):
-    paths, categories, embeddings = load_semantic_index(index_path)
-    return paths, categories, embeddings, load_encoder(model_path)
+def cached_cnn_search(index_path, index_modified_ns, model_path, model_modified_ns):
+    return load_cnn_search(index_path, model_path)
 
 
 def select_example():
@@ -35,14 +28,13 @@ def select_example():
     st.session_state.example_selected = True
 
 
-st.set_page_config(page_title="Recherche par image", page_icon=":material/image_search:", layout="wide")
+st.set_page_config(page_title="Recherche par image", layout="wide")
 with st.container(horizontal_alignment="center"):
     page = st.container(width=1100)
 page.title(":green[Recherche par image]")
 page.write(
-    "Importe une photo ou lance l’exemple. Le modèle MobileCLIP compare le contenu visuel "
-    "de la photo aux images de la galerie Caltech-101. L’application affiche les trois "
-    "images les plus proches, classées par distance croissante."
+    "Importe une photo ou lance l’exemple pour afficher les trois images les plus proches "
+    "dans Caltech-101. Sélectionne une zone pour affiner la recherche."
 )
 
 if not GALLERY.is_dir():
@@ -50,13 +42,12 @@ if not GALLERY.is_dir():
     page.link_button("Télécharger Caltech-101", "https://data.caltech.edu/records/mzrjq-6wc02")
     st.stop()
 
-missing = [
-    name
-    for path, name in ((MODEL, "modèle MobileCLIP"), (SEMANTIC_INDEX, "index Caltech-101"))
-    if not path.is_file()
-]
-if missing:
-    page.warning(f"Éléments manquants — {', '.join(missing)}. Lance cette commande dans le dossier du projet.")
+if not MODEL.is_file():
+    page.warning("Poids du CNN introuvables. Entraîne le modèle sur Caltech-101 ou place les poids déjà entraînés dans le dossier data.")
+    page.code("python build_index.py\npython train_cnn.py\n" + INDEX_COMMAND, language="powershell")
+    st.stop()
+if not CNN_INDEX.is_file():
+    page.warning("Index CNN introuvable. Construis-le dans le dossier du projet.")
     page.code(INDEX_COMMAND, language="powershell")
     st.stop()
 
@@ -75,7 +66,7 @@ with query_panel:
     st.caption("JPEG, PNG ou WebP · 10 Mo maximum")
     import_feedback = st.container()
     st.button(
-        "Essayer avec une image", icon=":material/image_search:",
+        "Essayer avec une image",
         type="primary", on_click=select_example, disabled=not EXAMPLE.is_file(),
     )
     if not EXAMPLE.is_file():
@@ -116,6 +107,7 @@ if query is None:
     import_feedback.error("L’image est entièrement transparente. Choisis une autre photo.")
     st.stop()
 
+query.thumbnail((1600, 1600), Image.Resampling.LANCZOS)
 preview = query.copy()
 preview.thumbnail((480, 400))
 with preview_slot:
@@ -141,10 +133,10 @@ results_column.caption("Recherche dans la zone sélectionnée" if active_crop el
 try:
     with results_column:
         with st.spinner("Recherche des images similaires…"):
-            paths, categories, embeddings, encoder = cached_semantic_search(
-                SEMANTIC_INDEX, SEMANTIC_INDEX.stat().st_mtime_ns, MODEL, MODEL.stat().st_mtime_ns,
+            paths, categories, model, embeddings, labels = cached_cnn_search(
+                CNN_INDEX, CNN_INDEX.stat().st_mtime_ns, MODEL, MODEL.stat().st_mtime_ns,
             )
-            ranks, scores = search_semantic(query, encoder, embeddings)
+            ranks, scores = search_cnn(query, model, embeddings, labels)
 except ImportError:
     results_column.error("Installe les dépendances indiquées dans requirements.txt, puis relance l’application.")
     st.stop()

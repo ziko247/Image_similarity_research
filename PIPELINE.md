@@ -2,7 +2,7 @@
 
 À partir d’une image de requête, le projet retrouve les images dont les couleurs et les textures se ressemblent le plus. Chaque photo est décrite par deux histogrammes, l’un pour la couleur (HSV), l’autre pour la texture (LBP). On calcule ces signatures une fois pour les images de Caltech-101, puis on les enregistre dans un index. Lors d’une recherche, seule la signature de la nouvelle image doit être calculée.
 
-L’application Streamlit utilise un index MobileCLIP et classe les images selon la distance cosinus entre leurs signatures. Les étapes ci-dessous documentent le pipeline classique du cahier des charges. Voir [comment lancer l’application](README.md#lancer-lapplication-streamlit).
+Streamlit utilise les signatures du CNN entraîné sur Caltech-101 à partir de poids aléatoires. Il classe les images en combinant la similarité cosinus et le score de catégorie. Les étapes ci-dessous documentent la méthode classique de référence. [Lancer l’application](README.md#lancer-lapplication-streamlit).
 
 [00_projet_complet.ipynb](notebooks/00_projet_complet.ipynb) enchaîne les sept étapes ci-dessous dans un même noyau Jupyter. Pour l’exécuter, ouvrir le fichier depuis la racine du projet, sélectionner le noyau `.venv` et lancer **Run All**. La première cellule installe les bibliothèques utilisées. Les JPEG doivent être dans `data/101_ObjectCategories/` ([instructions dans le README](README.md#jeu-de-données)). La section 5 reconstruit l’index à chaque exécution complète.
 

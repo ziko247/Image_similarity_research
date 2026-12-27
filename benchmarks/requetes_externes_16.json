@@ -1,0 +1,210 @@
+[
+  {
+    "file": "accordeon-munich.jpg",
+    "category": "accordion",
+    "box": [
+      0.26,
+      0.28,
+      0.45,
+      0.56
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Street_performer_in_Munich_2.jpg",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Street_performer_in_Munich_2.jpg/960px-Street_performer_in_Munich_2.jpg",
+    "sha256": "dd3afbb696f38cc4e8489830d009bcb8d358966e7672a348f60fb6b2a8a3956b"
+  },
+  {
+    "file": "avion-gatwick.jpg",
+    "category": "airplanes",
+    "box": [
+      0.025,
+      0.365,
+      0.935,
+      0.72
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:EasyJet_A320-200_at_LGW.jpg",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/b/b4/EasyJet_A320-200_at_LGW.jpg",
+    "sha256": "fea73705868705526237ce854e1837a133f5d54a20a90d96f274cbb6896bd6a9"
+  },
+  {
+    "file": "avion-tarmac.jpg",
+    "category": "airplanes",
+    "box": [
+      0,
+      0.13,
+      1,
+      0.82
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:EasyJet_aircraft_parked_on_tarmac_01.jpg",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/EasyJet_aircraft_parked_on_tarmac_01.jpg/960px-EasyJet_aircraft_parked_on_tarmac_01.jpg",
+    "sha256": "f2775be131594542c70344c94c3e5e32f499229e39d671598f883c713b6b5ef4"
+  },
+  {
+    "file": "leopard.jpg",
+    "category": "Leopards",
+    "box": [
+      0.12,
+      0,
+      0.71,
+      0.77
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Leopard_(Panthera_pardus)_climbing_down_the_tree_..._(52959416706).jpg",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/8/81/Leopard_%28Panthera_pardus%29_climbing_down_the_tree_..._%2852959416706%29.jpg",
+    "sha256": "ccb304c45afdea65ce19787cb5b9a214d378cf0cdd71f8263c3b323575851217"
+  },
+  {
+    "file": "moto-harley.jpg",
+    "category": "Motorbikes",
+    "box": [
+      0.01,
+      0.23,
+      0.995,
+      0.95
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_motorcycle%2C_Dover_Street.jpg",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Harley-Davidson_motorcycle%2C_Dover_Street.jpg",
+    "sha256": "c2e591439b19903c143294c68c60d59206bd3a79cae61a12c7dc41ae42bf8e9f"
+  },
+  {
+    "file": "moto-royal.jpg",
+    "category": "Motorbikes",
+    "box": [
+      0.07,
+      0.47,
+      0.4,
+      0.93
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Royal_Enfield_Roadside_(48979439248).jpg",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Royal_Enfield_Roadside_%2848979439248%29.jpg",
+    "sha256": "0e3a77d286ebfa8e375abb9261b4895ea4cb7b49e9d4710eead2e602cd6a6962"
+  },
+  {
+    "file": "ordinateur.jpg",
+    "category": "laptop",
+    "box": [
+      0.27,
+      0.16,
+      1,
+      0.84
+    ],
+    "source": "https://www.pexels.com/photo/a-laptop-and-coffee-cup-on-a-table-28347063/",
+    "download": "https://images.pexels.com/photos/28347063/pexels-photo-28347063.jpeg?auto=compress&cs=tinysrgb&w=1280",
+    "sha256": "69e50304e9ee50cf12af00529585c64cc202aa4fe3b0b3d2c733ea161b479f5a"
+  },
+  {
+    "file": "tournesol.jpg",
+    "category": "sunflower",
+    "box": [
+      0.085,
+      0.045,
+      0.94,
+      0.58
+    ],
+    "source": "https://www.pexels.com/photo/sunflower-in-field-18778541/",
+    "download": "https://images.pexels.com/photos/18778541/pexels-photo-18778541.jpeg?auto=compress&cs=tinysrgb&w=1280",
+    "sha256": "6f42e539889de50ecc02f8c3ed9085c36e21cac4414f2a9ae9591d2333e1c979"
+  },
+  {
+    "file": "casque-clavier.jpg",
+    "category": "headphone",
+    "box": [
+      0,
+      0.27,
+      1,
+      0.99
+    ],
+    "source": "https://www.pexels.com/photo/headphones-near-keyboard-on-table-6789795/",
+    "download": "https://images.pexels.com/photos/6789795/pexels-photo-6789795.jpeg?auto=compress&cs=tinysrgb&w=1280",
+    "sha256": "e061ef881cd15b7a3ab5e0fe04ea3f6027be3d7c7bdd5cea2803806e7df892a8"
+  },
+  {
+    "file": "guitare-ampli.jpg",
+    "category": "electric_guitar",
+    "box": [
+      0.21,
+      0.064,
+      0.8,
+      1
+    ],
+    "source": "https://www.pexels.com/photo/electric-guitar-leaning-on-amplifier-11569307/",
+    "download": "https://images.pexels.com/photos/11569307/pexels-photo-11569307.jpeg?auto=compress&cs=tinysrgb&w=1280",
+    "sha256": "b0ab8034a7697d0f67d67b61a686dde83f2173cfe5403762915dc3a3fd2127ad"
+  },
+  {
+    "file": "jumelles-table.jpg",
+    "category": "binocular",
+    "box": [
+      0.34,
+      0.11,
+      0.947,
+      0.93
+    ],
+    "source": "https://www.pexels.com/photo/black-binoculars-on-brown-wooden-table-4061464/",
+    "download": "https://images.pexels.com/photos/4061464/pexels-photo-4061464.jpeg?auto=compress&cs=tinysrgb&w=1280",
+    "sha256": "f1a2ec44f6e7ce63415ac754eadea0f8c96d7b306b46c9e2322827e9f92e4805"
+  },
+  {
+    "file": "parapluie-rue.jpg",
+    "category": "umbrella",
+    "box": [
+      0.39,
+      0.37,
+      0.607,
+      0.46
+    ],
+    "source": "https://www.pexels.com/photo/urban-street-scene-in-the-rain-with-umbrella-36554430/",
+    "download": "https://images.pexels.com/photos/36554430/pexels-photo-36554430.jpeg?auto=compress&cs=tinysrgb&w=1280",
+    "sha256": "53fdc3e31f49491055c2c2557616cabb861d15f6d6b1b83a27dcac782d443ec6"
+  },
+  {
+    "file": "panneau-stop.jpg",
+    "category": "stop_sign",
+    "box": [
+      0.172,
+      0.02,
+      0.79,
+      0.96
+    ],
+    "source": "https://www.pexels.com/photo/red-and-white-stop-sign-2217608/",
+    "download": "https://images.pexels.com/photos/2217608/pexels-photo-2217608.jpeg?auto=compress&cs=tinysrgb&w=1280",
+    "sha256": "ff3105bc4aa0d848e154d04bf59947a4db26fa1f7803dc8f7266f35898094122"
+  },
+  {
+    "file": "appareil-trepied.jpg",
+    "category": "camera",
+    "box": [
+      0.2,
+      0.145,
+      0.68,
+      0.44
+    ],
+    "source": "https://www.pexels.com/photo/a-camera-on-a-tripod-10443423/",
+    "download": "https://images.pexels.com/photos/10443423/pexels-photo-10443423.jpeg?auto=compress&cs=tinysrgb&w=1280",
+    "sha256": "7fa3c897bfa935affb6aaa539f86f4b2badc0fddc4d7b25bbc389414b6846fd4"
+  },
+  {
+    "file": "portable-ouvert.jpg",
+    "category": "laptop",
+    "box": [
+      0,
+      0.25,
+      1,
+      0.77
+    ],
+    "source": "https://www.pexels.com/photo/photo-of-an-open-laptop-on-a-desk-in-the-office-15483289/",
+    "download": "https://images.pexels.com/photos/15483289/pexels-photo-15483289.jpeg?auto=compress&cs=tinysrgb&w=1280",
+    "sha256": "39a49da3bce3862c4ba9fba3a09740fd43c42e0b82322a3f59855693a8f78732"
+  },
+  {
+    "file": "pizza-table.jpg",
+    "category": "pizza",
+    "box": [
+      0.073,
+      0.31,
+      0.97,
+      0.875
+    ],
+    "source": "https://www.pexels.com/photo/a-pizza-is-on-a-table-with-other-food-27819652/",
+    "download": "https://images.pexels.com/photos/27819652/pexels-photo-27819652.jpeg?auto=compress&cs=tinysrgb&w=1280",
+    "sha256": "0c56b3624dec91c4cc1bf232fe874f93e19be8cb48d22a19ecda0bd5413c4955"
+  }
+]
